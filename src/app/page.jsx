@@ -139,8 +139,8 @@ function Hero() {
         <span className="tag-pulse" />
         Dedicated Study Hub
       </div>  
-      <div className="p-2 !bg-[url('/images/bg.png')] !bg-cover !bg-no-repeat !bg-[80%_center]">
-      <div className="!relative max-w-[260px] mx-auto !overflow-hidden !px-3  md:!px-12 lg:!px-20">
+      <div className="p-2 !bg-[url('/images/bg.png')] !bg-cover !bg-no-repeat !bg-[80%_center] md:!flex md:!min-h-[720px] md:!items-center lg:!min-h-[860px]">
+      <div className="!relative !mx-auto !w-full !max-w-[260px] !overflow-hidden !px-3 md:!max-w-[720px] md:!px-12 lg:!max-w-[840px] lg:!px-20">
         {/* Glassmorphism container for hero-left content */}
         <div 
           className="hero-left rv py-4 px-4"
