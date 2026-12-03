@@ -5,16 +5,16 @@ const BankMock = () => {
     <div className="w-full my-10 mt-14">
       <div className="relative w-full h-full bg-gradient-to-r from-gray-900 via-black to-gray-900 overflow-hidden border border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:shadow-[0_0_50px_rgba(16,185,129,0.6)] transition-all duration-500">
         {/* Animated gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-emerald-500/10 animate-[gradient_8s_ease_infinite] bg-[length:200%_100%]"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-emerald-500/10 animate-[bank-gradient_8s_ease_infinite] bg-[length:200%_100%]"></div>
         
         {/* Animated accent glows */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
         
         {/* Floating particles */}
-        <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-emerald-400/40 rounded-full animate-[float_6s_ease-in-out_infinite]"></div>
-        <div className="absolute top-1/2 right-1/3 w-1.5 h-1.5 bg-cyan-400/40 rounded-full animate-[float_8s_ease-in-out_infinite]" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute bottom-1/3 left-1/2 w-1 h-1 bg-emerald-300/30 rounded-full animate-[float_7s_ease-in-out_infinite]" style={{ animationDelay: '4s' }}></div>
+        <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-emerald-400/40 rounded-full animate-[bank-float_6s_ease-in-out_infinite]"></div>
+        <div className="absolute top-1/2 right-1/3 w-1.5 h-1.5 bg-cyan-400/40 rounded-full animate-[bank-float_8s_ease-in-out_infinite]" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute bottom-1/3 left-1/2 w-1 h-1 bg-emerald-300/30 rounded-full animate-[bank-float_7s_ease-in-out_infinite]" style={{ animationDelay: '4s' }}></div>
         
         <div className="relative h-full flex items-center justify-between py-8 p-10">
           {/* Left Content */}
@@ -25,11 +25,11 @@ const BankMock = () => {
               </div>
               <h1 className="text-4xl font-bold">
                 <span className="text-white">Bank</span>
-                <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent animate-[shimmer_3s_ease-in-out_infinite] bg-[length:200%_100%]">Core</span>
+                <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent animate-[bank-shimmer_3s_ease-in-out_infinite] bg-[length:200%_100%]">Core</span>
               </h1>
             </div>
             
-            <p className="text-gray-400 text-sm max-w-md animate-[fadeIn_1s_ease-in]">
+            <p className="text-gray-400 text-sm max-w-md animate-[bank-fade-in_1s_ease-in]">
               Take mock tests for banking exams like SBI PO and IBPS.
             </p>
 
@@ -55,50 +55,8 @@ const BankMock = () => {
         </div>
 
         {/* Animated bottom accent line */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent animate-[shimmer_3s_ease-in-out_infinite] bg-[length:200%_100%]"></div>
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent animate-[bank-shimmer_3s_ease-in-out_infinite] bg-[length:200%_100%]"></div>
       </div>
-
-      <style jsx>{`
-        @keyframes gradient {
-          0%, 100% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-        }
-        
-        @keyframes shimmer {
-          0%, 100% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-        }
-        
-        @keyframes float {
-          0%, 100% {
-            transform: translateY(0px) translateX(0px);
-            opacity: 0.3;
-          }
-          50% {
-            transform: translateY(-20px) translateX(10px);
-            opacity: 0.6;
-          }
-        }
-        
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </div>
   );
 };

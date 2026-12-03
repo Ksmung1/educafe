@@ -260,18 +260,6 @@ export default function HomeSeatMap({ seats }) {
 
   return (
     <div ref={sectionRef} className="seats-wrap !scroll-mt-24 !bg-black md:!scroll-mt-28" id="seats">
-      <style jsx>{`
-        @keyframes squadFloat {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-4px); }
-        }
-        @keyframes squadBounce {
-          0% { transform: translateY(6px) scale(0.92); opacity: 0.7; }
-          55% { transform: translateY(-3px) scale(1.04); opacity: 1; }
-          100% { transform: translateY(0) scale(1); opacity: 1; }
-        }
-      `}</style>
-
       <div className="section-inner !mx-auto !max-w-[1200px] !px-3 !py-6 md:!px-10 md:!py-20">
         <div className="seats-header rv !mb-0 !flex !flex-col !items-start !justify-between !gap-4 lg:!flex-row lg:!items-end">
           <div>

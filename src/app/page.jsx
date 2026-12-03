@@ -15,8 +15,8 @@ import educafe9 from "@/assets/educafe9.png";
 import educafe10 from "@/assets/educafe10.png";
 import project from "@/assets/project.png";
 import educafe20 from "@/assets/educafe20.png";
-import { chronologies } from "@/data/chronologies";
-import { newsSeed } from "@/data/newsSeed";
+import { chronologies, tickerItems } from "@/data/chronologies";
+import { isPreviousNewsSeed, newsSeed } from "@/data/newsSeed";
 import HomeSeatMap from "@/app/components/HomeSeatMap";
 import Navbar from "@/app/components/Navbar";
 import { MessageCircle } from "lucide-react";
@@ -38,24 +38,6 @@ const examChips = [
   { label: "RBI Grade B", tone: "ssc" },
   { label: "UPSC NDA & CDS", tone: "upsc" },
   { label: "SEBI Grade A", tone: "eng" },
-];
-
-const upcomingExams = [
-  { name: "NEET UG 2026", date: "May 3, 2026" },
-  { name: "UPSC Prelims", date: "May 24, 2026" },
-  { name: "UPSC CDS (I)", date: "May 24, 2026" },
-  { name: "UPSC Mains", date: "Aug 21, 2026" },
-  { name: "JEE Main Session 2", date: "Completed", past: true },
-];
-
-const tickerItems = [
-  { text: "NEET UG City Intimation Slip Released", detail: "Download at neet.nta.nic.in", href: "https://neet.nta.nic.in/" },
-  { text: "JEE Main Session 2 Result Expected", detail: "~April 20, 2026", href: "https://jeemain.nta.ac.in/" },
-  { text: "UPSC CSE 2026", detail: "933 Vacancies Notified", href: "https://upsc.gov.in/" },
-  { text: "NEET UG Exam", detail: "May 3, 2026 | 2 PM-5 PM", href: "https://neet.nta.nic.in/" },
-  { text: "UPSC Prelims", detail: "May 24, 2026", href: "https://upsc.gov.in/" },
-  { text: "UPSC Mains", detail: "Aug 21, 2026", href: "https://upsc.gov.in/" },
-  { text: "AIIMS NORCET 10 Result", detail: "14,500+ qualify Stage 2", href: "https://www.aiimsexams.ac.in/" },
 ];
 
 const galleryImages = [
@@ -197,23 +179,18 @@ function Hero() {
 function Ticker() {
   const track = [...tickerItems, ...tickerItems];
 
-  const handleNavigate = (href) => {
-    if (!href) return;
-    window.location.href = href;
-  };
-
   return (
     <div className="ticker-bar !relative !z-[3] !overflow-hidden !border-y !border-white/10 !bg-black !py-2">
       <div className="ticker-track !flex !whitespace-nowrap !gap-12">
         {track.map((item, index) => (
-          <span
+          <a
             key={`${item.text}-${index}`}
-            onClick={() => handleNavigate(item.href)}
+            href={item.href}
             className="t-item !inline-flex !cursor-pointer !items-center !gap-1.5 !text-[0.6rem] !text-[#a8bdd8]"
           >
             <span className="t-sep">◆</span>
             {item.text} - <b>{item.detail}</b>
-          </span>
+          </a>
         ))}
       </div>
     </div>
@@ -361,7 +338,8 @@ function NewsSection() {
         const data = await res.json();
 
         if (res.ok && Array.isArray(data) && data.length > 0) {
-          setNewsItems(data);
+          const currentItems = data.filter((item) => !isPreviousNewsSeed(item));
+          setNewsItems(currentItems.length > 0 ? currentItems : newsSeed);
         }
       } catch {}
     };
@@ -400,7 +378,7 @@ function NewsSection() {
           <h2 className="sec-title !font-['Playfair_Display'] !text-[clamp(1.3rem,3.5vw,2.75rem)] !font-black !leading-tight !text-[#d8e8f8]">
 Exam <em>News & Alerts</em>          </h2>
           <p className="sec-desc mb-2 !max-w-[520px] !text-[0.65rem] !leading-6 !text-[#a8bdd8] md:!text-[0.92rem] md:!leading-7">
-            Verified updates from NTA, UPSC and other official bodies - April 2026
+            Exam notices and schedule updates from official exam bodies.
           </p>
         </div>
 
@@ -509,7 +487,7 @@ function CabinsSection() {
 
 function ExamTable() {
   const [filter, setFilter] = useState("all");
-  const categories = ["all","UPSC","Banking","SSC","Medical","Engineering","Insurance","RBI","SEBI"];
+  const categories = ["all", ...new Set(chronologies.map(({ category }) => category))];
   const categoryClass = { UPSC:"cb-upsc",Banking:"cb-bank",SSC:"cb-ssc",Medical:"cb-med",Engineering:"cb-eng",Insurance:"cb-ins",RBI:"cb-rbi",SEBI:"cb-sebi" };
   const filtered = chronologies.filter((item)=>filter==="all"||item.category===filter);
 
@@ -518,10 +496,10 @@ function ExamTable() {
       <div className="section-inner !mx-auto !max-w-[1200px] !px-3 !py-3 md:!px-10 md:!py-20">
         <div className="rv">
           <h2 className="sec-title !font-['Playfair_Display'] !text-[clamp(1.3rem,3.5vw,2.75rem)] !font-black !leading-tight !text-[#d8e8f8]">
-            Exam Calendar <em>2026</em>
+            Exam Calendar <em>2026–27</em>
           </h2>
           <p className="sec-desc !max-w-[520px] !text-[0.65rem] !leading-6 !text-[#a8bdd8] md:!text-[0.92rem] md:!leading-7">
-            Chronological exam timeline verified against official notifications. Filter by category. Gold dates are confirmed. Grey are estimated.
+            Schedules checked on Dec 3, 2026. Open the official source for revisions and assigned exam times.
           </p>
         </div>
 
@@ -551,16 +529,15 @@ function ExamTable() {
                 </thead>
                 <tbody className="!divide-y !divide-white/5">
                   {filtered.map((item,index)=>{
-                    const chip=item.ok?(<span className="!ml-1 !inline-flex !items-center !rounded-full !border !border-amber-400/20 !bg-amber-500/10 !px-1.5 !py-0.5 !text-[0.45rem] !font-semibold !text-amber-100 md:!text-[0.62rem]">CONFIRMED</span>):null;
                     return (
-                      <tr key={item.exam} className={item.done?"!opacity-70":""}>
+                      <tr key={item.exam}>
                         <td className="!px-3 !py-2 !text-[0.58rem] !font-semibold !text-[#7890a8] md:!px-4 md:!py-4 md:!text-[0.8rem]">{String(index+1).padStart(2,"0")}</td>
-                        <td className="!whitespace-nowrap !px-3 !py-2 !text-[0.58rem] !font-medium !text-white md:!whitespace-normal md:!px-4 md:!py-4 md:!text-[0.85rem]">{item.done?<s>{item.exam}</s>:item.exam}</td>
+                        <td className="!whitespace-nowrap !px-3 !py-2 !text-[0.58rem] !font-medium !text-white md:!whitespace-normal md:!px-4 md:!py-4 md:!text-[0.85rem]"><a href={item.source} target="_blank" rel="noopener noreferrer" className="hover:!underline focus-visible:!underline">{item.exam}</a></td>
                         <td className="!px-3 !py-2 md:!px-4 md:!py-4">
                           <span className={`cbadge ${categoryClass[item.category]||"cb-other"} !inline-flex !items-center !rounded-full !border !px-2 !py-0.5 !text-[0.48rem] !font-semibold !uppercase md:!px-3 md:!py-1 md:!text-[0.66rem]`}>{item.category}</span>
                         </td>
                         <td className="!whitespace-nowrap !px-3 !py-2 !text-[0.55rem] !text-[#8aa0bf] md:!px-4 md:!py-4 md:!text-[0.78rem]">{item.application}</td>
-                        <td className="!whitespace-nowrap !px-3 !py-2 !text-[0.58rem] !font-semibold !text-[#d8e8f8] md:!px-4 md:!py-4 md:!text-[0.8rem]">{item.examDate}{chip}</td>
+                        <td className="!whitespace-nowrap !px-3 !py-2 !text-[0.58rem] !font-semibold !text-[#d8e8f8] md:!px-4 md:!py-4 md:!text-[0.8rem]">{item.examDate}{item.status === "Tentative" && <span className="!ml-1 !font-normal !text-[#8aa0bf]">(tentative)</span>}</td>
                       </tr>
                     );
                   })}
